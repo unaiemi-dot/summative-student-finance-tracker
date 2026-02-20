@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Tests - Student Finance Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .test { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; }
+        .pass { background: #d4edda; border-color: #c3e6cb; }
+        .fail { background: #f8d7da; border-color: #f5c6cb; }
+        mark { background: yellow; }
+    </style>
+</head>
+<body>
+    <h1>Regex Validation Tests</h1>
+    
+    <div id="test-results">
+        <!-- Tests will be populated by JavaScript -->
+    </div>
+
+    <script>
+        const tests = [
+            {
+                name: "Description - No leading/trailing spaces",
+                pattern: /^\S(?:.*\S)?$/,
+                tests: [
+                    { input: "Lunch", expected: true },
+                    { input: " Lunch", expected: false },
+                    { input: "Lunch ", expected: false },
+                    { input: "  Lunch  ", expected: false }
+                ]
+            },
+            {
+                name: "Amount - Currency format",
+                pattern: /^(0|[1-9]\d*)(\.\d{1,2})?$/,
+                tests: [
+                    { input: "12.50", expected: true },
+                    { input: "0", expected: true },
+                    { input: "12.5", expected: false },
+                    { input: "012.50", expected: false }
+                ]
+            },
+            {
+                name: "Date - YYYY-MM-DD format",
+                pattern: /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
+                tests: [
+                    { input: "2025-09-29", expected: true },
+                    { input: "2025-13-29", expected: false },
+                    { input: "25-09-29", expected: false }
+                ]
+            },
+            {
+                name: "Advanced - Duplicate words",
+                pattern: /\b(\w+)\s+\1\b/i,
+                tests: [
+                    { input: "coffee coffee break", expected: true },
+                    { input: "lunch at cafeteria", expected: false },
+                    { input: "test test test", expected: true }
+                ]
+            }
+        ];
+
+        function runTests() {
+            const container = document.getElementById('test-results');
+            
+            tests.forEach(testGroup => {
+                const testElement = document.createElement('div');
+                testElement.className = 'test';
+                testElement.innerHTML = `<h3>${testGroup.name}</h3>`;
+                
+                testGroup.tests.forEach(test => {
+                    const result = testGroup.pattern.test(test.input);
+                    const passed = result === test.expected;
+                    
+                    testElement.innerHTML += `
+                        <div class="${passed ? 'pass' : 'fail'}">
+                            <strong>Input:</strong> "${test.input}" 
+                            <strong>Expected:</strong> ${test.expected} 
+                            <strong>Actual:</strong> ${result}
+                            ${passed ? '✓' : '✗'}
+                        </div>
+                    `;
+                });
+                
+                container.appendChild(testElement);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>

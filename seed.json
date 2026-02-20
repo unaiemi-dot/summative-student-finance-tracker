@@ -1,0 +1,20 @@
+[
+  {
+    "id": "txn_1",
+    "description": "Lunch at cafeteria",
+    "amount": 12.50,
+    "category": "Food",
+    "date": "2025-09-25",
+    "createdAt": "2025-09-25T10:30:00.000Z",
+    "updatedAt": "2025-09-25T10:30:00.000Z"
+  },
+  {
+    "id": "txn_2",
+    "description": "Chemistry textbook",
+    "amount": 89.99,
+    "category": "Books",
+    "date": "2025-09-23",
+    "createdAt": "2025-09-23T14:20:00.000Z",
+    "updatedAt": "2025-09-23T14:20:00.000Z"
+  }
+]
